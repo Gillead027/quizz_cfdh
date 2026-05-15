@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Página do celular usada para escanear QR Codes dos cartões. -->
+<html lang="pt-BR">
+<head>
+  <!-- Permite acentos e caracteres em português. -->
+  <meta charset="UTF-8">
+
+  <!-- Garante boa visualização no celular. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título exibido na aba do navegador. -->
+  <title>Scanner | Quiz</title>
+
+  <!-- Importa o CSS compartilhado. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-scanner">
+  <!-- Faixa decorativa superior. -->
+  <div class="faixa-afro" aria-hidden="true"></div>
+
+  <!-- Conteúdo principal do scanner. -->
+  <main class="scanner">
+    <!-- Cabeçalho simples para orientar quem está usando o celular. -->
+    <header class="cabecalho-simples">
+      <p class="etiqueta">Scanner de votos</p>
+      <h1>Leia o cartão QR Code</h1>
+      <p>Escaneie um cartão no formato JOVEM01-A, JOVEM01-B, JOVEM01-C ou JOVEM01-D.</p>
+    </header>
+
+    <!-- Área onde a biblioteca html5-qrcode mostra a câmera. -->
+    <section class="painel-scanner">
+      <div id="reader"></div>
+      <p id="mensagem-scanner" class="mensagem-scanner">Toque em abrir câmera para começar.</p>
+      <p id="ultimo-voto" class="ultimo-voto"></p>
+
+      <!-- Botões manuais para abrir e fechar a câmera. -->
+      <div class="controles-scanner">
+        <button id="botao-abrir-camera" class="botao botao-principal" type="button">Abrir câmera</button>
+        <button id="botao-fechar-camera" class="botao botao-neutro" type="button">Fechar câmera</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cliente Socket.io servido pelo servidor local. -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Biblioteca via CDN para ler QR Code com a câmera do celular. -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <!-- Lógica do scanner. -->
+  <script src="scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "quiz-nao-devemos-nada-a-isabel",
+  "version": "1.0.0",
+  "description": "Quiz educativo com votação por QR Code, Express e Socket.io para telão e celulares.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

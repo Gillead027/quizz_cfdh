@@ -1,0 +1,634 @@
+/*
+  STYLE.CSS
+  Este arquivo contém o visual de todas as páginas:
+  - /              tela do telão
+  - /scanner.html  tela do celular para ler QR Code
+  - /cards.html    tela para imprimir cartões
+
+  Como trocar cores e estilo:
+  Edite as variáveis em :root.
+  A identidade visual usa fundo escuro, tons de barro, ouro envelhecido e grafismos afro.
+*/
+
+:root {
+  /* Fonte principal. Se Poppins existir no computador, ela será usada. */
+  --fonte: "Poppins", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+
+  /* Cor de fundo escura para telão. */
+  --fundo: #0d0b09;
+
+  /* Cor de painel em tom de papel quente. */
+  --papel: #f4ead6;
+
+  /* Cor de texto escuro. */
+  --texto: #1b1512;
+
+  /* Cor de texto claro. */
+  --texto-claro: #fff7e8;
+
+  /* Tom de barro/vermelho escuro. */
+  --barro: #8f2f1f;
+
+  /* Tom de ouro envelhecido. */
+  --ouro: #b8872f;
+
+  /* Verde profundo de apoio. */
+  --verde: #355c45;
+
+  /* Marrom usado em bordas e grafismos. */
+  --marrom: #3a2418;
+
+  /* Cor de acerto. */
+  --correta: #2f6b4f;
+
+  /* Cor de erro/alerta. */
+  --erro: #9e2f24;
+
+  /* Borda padrão dos elementos. */
+  --borda: 8px;
+
+  /* Sombra forte para leitura no telão. */
+  --sombra: 0 28px 90px rgba(0, 0, 0, 0.42);
+}
+
+/* Remove estilos padrão e facilita o cálculo de tamanhos. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Define a base visual do documento. */
+html {
+  min-height: 100%;
+  font-family: var(--fonte);
+}
+
+/* Define o fundo compartilhado por todas as páginas. */
+body {
+  min-height: 100vh;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(184, 135, 47, 0.24), transparent 19rem),
+    radial-gradient(circle at 88% 16%, rgba(143, 47, 31, 0.2), transparent 20rem),
+    linear-gradient(135deg, #0d0b09 0%, #21150f 48%, #111714 100%);
+}
+
+/* Textura geométrica discreta do fundo. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(45deg, transparent 44%, rgba(244, 234, 214, 0.3) 45% 55%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, rgba(184, 135, 47, 0.32) 45% 55%, transparent 56%);
+  background-size: 48px 48px;
+}
+
+/* Faixa superior com padrão afro em tons terrosos. */
+.faixa-afro {
+  width: 100%;
+  height: 14px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #0d0b09 0 24px,
+      var(--ouro) 24px 30px,
+      var(--marrom) 30px 54px,
+      var(--barro) 54px 62px,
+      #0d0b09 62px 86px
+    );
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Classe utilitária para esconder elementos. */
+.escondido {
+  display: none;
+}
+
+/* Etiqueta pequena usada nos cabeçalhos. */
+.etiqueta {
+  width: fit-content;
+  padding: 7px 12px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* Estilo compartilhado dos botões. */
+.botao {
+  min-height: 58px;
+  padding: 14px 20px;
+  border: 2px solid #171113;
+  border-radius: var(--borda);
+  color: #171113;
+  cursor: pointer;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  font-weight: 900;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+/* Efeito de foco para teclado e acessibilidade. */
+.botao:focus-visible {
+  outline: 4px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+/* Efeito de passar o mouse em botões ativos. */
+.botao:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #171113;
+}
+
+/* Estado desabilitado de botão. */
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Botão principal dourado. */
+.botao-principal {
+  background: linear-gradient(135deg, #d4aa56, var(--ouro));
+}
+
+/* Botão secundário verde. */
+.botao-secundario {
+  background: linear-gradient(135deg, #4f725d, var(--verde));
+  color: var(--texto-claro);
+}
+
+/* Botão de destaque em barro. */
+.botao-destaque {
+  background: linear-gradient(135deg, #ad4937, var(--barro));
+  color: var(--texto-claro);
+}
+
+/* Botão neutro claro. */
+.botao-neutro {
+  background: #fffaf0;
+}
+
+/* Botão de reset em tom escuro para indicar ação de voltar ao começo. */
+.botao-reset {
+  background: #171113;
+  color: var(--texto-claro);
+}
+
+/* Layout principal do telão. */
+.telao {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 34px);
+}
+
+/* Cabeçalho do telão. */
+.cabecalho-telao {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 20px;
+  color: var(--texto-claro);
+}
+
+/* Título grande do telão. */
+.cabecalho-telao h1 {
+  max-width: 820px;
+  margin-top: 10px;
+  font-size: clamp(2.2rem, 5vw, 5.2rem);
+  line-height: 0.95;
+  text-wrap: balance;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Caixa de status da votação no telão. */
+.status-votacao {
+  min-width: 220px;
+  padding: 16px;
+  border: 2px solid rgba(244, 234, 214, 0.68);
+  border-radius: var(--borda);
+  background: rgba(13, 11, 9, 0.72);
+  color: var(--texto-claro);
+  text-align: right;
+}
+
+/* Texto principal do status. */
+.status-votacao span {
+  display: block;
+  font-weight: 900;
+}
+
+/* Contador de votos. */
+#contador-votos {
+  margin-top: 8px;
+  color: var(--ouro);
+  font-size: 1.7rem;
+}
+
+/* Painel principal com pergunta e alternativas. */
+.painel-telao {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 42px);
+  border: 3px solid #171113;
+  border-radius: var(--borda);
+  background:
+    linear-gradient(180deg, rgba(255, 250, 239, 0.94), rgba(244, 234, 214, 0.98)),
+    var(--papel);
+  box-shadow: var(--sombra);
+}
+
+/* Textura discreta dentro do painel. */
+.painel-telao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  background:
+    radial-gradient(circle, #1b1512 0 3px, transparent 4px),
+    linear-gradient(135deg, transparent 0 46%, #1b1512 46% 50%, transparent 50% 100%),
+    linear-gradient(45deg, transparent 0 46%, #1b1512 46% 50%, transparent 50% 100%);
+  background-size: 38px 38px;
+  pointer-events: none;
+}
+
+/* Garante que o conteúdo fique acima da textura. */
+.painel-telao > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Texto de progresso da pergunta. */
+.progresso-pergunta {
+  width: fit-content;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 2px solid #171113;
+  border-radius: 999px;
+  background: #ead5a8;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* Pergunta atual em tamanho grande para telão. */
+#pergunta-atual {
+  margin-bottom: 26px;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* Grid das alternativas no telão. */
+.lista-alternativas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Card de cada alternativa no telão. */
+.alternativa-telao {
+  padding: 16px;
+  border: 3px solid #171113;
+  border-radius: var(--borda);
+  background: #fffaf0;
+}
+
+/* Destaque visual da alternativa correta. */
+.alternativa-telao.correta {
+  border-color: var(--correta);
+  background: #dfeadb;
+  box-shadow: inset 10px 0 0 var(--correta);
+}
+
+/* Linha com letra, texto e quantidade de votos. */
+.linha-alternativa {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Letra A, B, C ou D. */
+.letra-alternativa {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 2px solid #171113;
+  border-radius: 50%;
+  background: var(--marrom);
+  color: var(--texto-claro);
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+/* Texto da alternativa. */
+.linha-alternativa strong {
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  line-height: 1.18;
+}
+
+/* Quantidade de votos por alternativa. */
+.quantidade-votos {
+  color: var(--barro);
+  font-size: 1.1rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* Fundo da barra de votos. */
+.barra-votos {
+  height: 15px;
+  margin-top: 14px;
+  border: 2px solid #171113;
+  border-radius: 999px;
+  background: #efe1c9;
+  overflow: hidden;
+}
+
+/* Preenchimento da barra de votos. */
+.barra-votos span {
+  display: block;
+  height: 100%;
+  background:
+    repeating-linear-gradient(45deg, rgba(244, 234, 214, 0.35) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg, var(--marrom), var(--barro), var(--ouro));
+  transition: width 0.3s ease;
+}
+
+/* Caixa da explicação da resposta. */
+.explicacao {
+  margin-top: 22px;
+  padding: 18px;
+  border: 3px solid var(--correta);
+  border-radius: var(--borda);
+  background: #f7f0df;
+  box-shadow: inset 8px 0 0 var(--correta);
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Área dos botões do telão. */
+.controles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Layout compartilhado para scanner e cards. */
+.scanner,
+.cabecalho-cards {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Cabeçalho simples usado no scanner. */
+.cabecalho-simples {
+  margin-bottom: 18px;
+  color: var(--texto-claro);
+}
+
+/* Título do cabeçalho simples. */
+.cabecalho-simples h1,
+.cabecalho-cards h1 {
+  margin: 10px 0;
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  line-height: 1;
+}
+
+/* Texto explicativo do scanner/cards. */
+.cabecalho-simples p,
+.cabecalho-cards p {
+  color: rgba(255, 247, 232, 0.86);
+  line-height: 1.5;
+}
+
+/* Painel do scanner. */
+.painel-scanner {
+  padding: 18px;
+  border: 3px solid #171113;
+  border-radius: var(--borda);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+
+/* Área da câmera. */
+#reader {
+  overflow: hidden;
+  width: 100%;
+  min-height: 320px;
+  border: 3px solid #171113;
+  border-radius: var(--borda);
+  background: #171113;
+}
+
+/* Mensagem do scanner. */
+.mensagem-scanner {
+  margin-top: 14px;
+  padding: 14px;
+  border: 2px solid #171113;
+  border-radius: var(--borda);
+  background: #fffaf0;
+  font-weight: 900;
+}
+
+/* Mensagem positiva do scanner. */
+.mensagem-scanner.sucesso {
+  border-color: var(--correta);
+  color: var(--correta);
+}
+
+/* Mensagem de erro do scanner. */
+.mensagem-scanner.erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+/* Último voto registrado. */
+.ultimo-voto {
+  margin-top: 10px;
+  font-weight: 900;
+}
+
+/* Botões do scanner. */
+.controles-scanner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Cabeçalho da página de cartões. */
+.cabecalho-cards {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  color: var(--texto-claro);
+}
+
+/* Controles da página de cartões. */
+.controles-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  min-width: 240px;
+}
+
+/* Label do campo de quantidade. */
+.controles-cards label {
+  font-weight: 900;
+}
+
+/* Campo numérico de quantidade de jovens. */
+.controles-cards input {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid #171113;
+  border-radius: var(--borda);
+  font: inherit;
+  font-weight: 900;
+}
+
+/* Área onde todos os cartões aparecem. */
+.area-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 0 16px 30px;
+}
+
+/* Cartão individual de QR Code. */
+.cartao-qr {
+  break-inside: avoid;
+  padding: 14px;
+  border: 3px solid #171113;
+  border-radius: var(--borda);
+  background: #fffaf0;
+  box-shadow: 6px 6px 0 #171113;
+}
+
+/* Topo do cartão com jovem e alternativa. */
+.topo-cartao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ID do jovem no cartão. */
+.topo-cartao span {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+/* Letra grande da alternativa no cartão. */
+.topo-cartao strong {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 2px solid #171113;
+  border-radius: 50%;
+  background: var(--barro);
+  color: var(--texto-claro);
+  font-size: 2rem;
+}
+
+/* Texto do código impresso no cartão. */
+.codigo-cartao {
+  margin: 10px 0;
+  padding: 8px;
+  border: 2px solid #171113;
+  border-radius: var(--borda);
+  background: #ead5a8;
+  text-align: center;
+  font-weight: 900;
+}
+
+/* Área do QR Code dentro do cartão. */
+.qr-code {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+/* Responsividade para tablets. */
+@media (max-width: 900px) {
+  .cabecalho-telao,
+  .cabecalho-cards {
+    flex-direction: column;
+  }
+
+  .status-votacao {
+    width: 100%;
+    text-align: left;
+  }
+
+  .lista-alternativas,
+  .controles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsividade para celular. */
+@media (max-width: 560px) {
+  .linha-alternativa {
+    grid-template-columns: auto 1fr;
+  }
+
+  .quantidade-votos {
+    grid-column: 1 / -1;
+  }
+
+  .controles-scanner {
+    grid-template-columns: 1fr;
+  }
+
+  .botao {
+    width: 100%;
+  }
+}
+
+/* Estilos específicos para impressão dos cartões. */
+@media print {
+  /* Remove fundo escuro e elementos de controle na impressão. */
+  body {
+    background: #ffffff;
+  }
+
+  /* Remove a textura do fundo na impressão. */
+  body::before {
+    display: none;
+  }
+
+  /* Esconde cabeçalho e botões que não precisam sair no papel. */
+  .sem-impressao {
+    display: none !important;
+  }
+
+  /* Ajusta a área dos cartões para papel. */
+  .area-cartoes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10mm;
+    width: 100%;
+    padding: 0;
+  }
+
+  /* Deixa cada cartão limpo e grande na impressão. */
+  .cartao-qr {
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+}

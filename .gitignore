@@ -1,0 +1,25 @@
+# Dependências instaladas pelo npm. Não devem ir para o GitHub.
+node_modules/
+
+# Arquivos de ambiente, caso você crie depois.
+.env
+.env.*
+
+# Logs e arquivos temporários.
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Pastas comuns de build/cache.
+dist/
+build/
+.cache/
+
+# Arquivos locais do sistema operacional/editor.
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Executáveis locais usados para teste, como ngrok.exe.
+*.exe

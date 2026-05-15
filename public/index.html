@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Página do telão/apresentador do quiz. -->
+<html lang="pt-BR">
+<head>
+  <!-- Permite acentos e caracteres em português. -->
+  <meta charset="UTF-8">
+
+  <!-- Faz o layout se adaptar a telas grandes e pequenas. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título exibido na aba do navegador. -->
+  <title>Telão | Não devemos nada à Isabel</title>
+
+  <!-- Importa o CSS compartilhado pelas páginas do projeto. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-telao">
+  <!-- Faixa decorativa superior com identidade afro em tons terrosos. -->
+  <div class="faixa-afro" aria-hidden="true"></div>
+
+  <!-- Conteúdo principal do telão. -->
+  <main class="telao">
+    <!-- Cabeçalho com tema e situação da votação. -->
+    <header class="cabecalho-telao">
+      <div>
+        <p class="etiqueta">Quiz educativo CRJ</p>
+        <h1 id="titulo-quiz">Não devemos nada à Isabel</h1>
+      </div>
+      <div class="status-votacao">
+        <span id="status-texto">Aguardando</span>
+        <span id="contador-votos">0 votos</span>
+      </div>
+    </header>
+
+    <!-- Card principal com pergunta, alternativas e votos. -->
+    <section class="painel-telao">
+      <!-- Número da pergunta atual. -->
+      <p id="progresso-pergunta" class="progresso-pergunta">Pergunta 1 de 10</p>
+
+      <!-- Texto da pergunta atual. -->
+      <h2 id="pergunta-atual">Carregando pergunta...</h2>
+
+      <!-- Área onde o presenter.js monta as alternativas A, B, C e D. -->
+      <div id="lista-alternativas" class="lista-alternativas"></div>
+
+      <!-- Explicação da resposta, exibida quando o apresentador mostra a correta. -->
+      <div id="explicacao" class="explicacao escondido"></div>
+    </section>
+
+    <!-- Botões de controle usados pelo apresentador. -->
+    <section class="controles" aria-label="Controles da votação">
+      <button id="botao-iniciar" class="botao botao-principal" type="button">Iniciar votação</button>
+      <button id="botao-finalizar" class="botao botao-secundario" type="button">Finalizar votação</button>
+      <button id="botao-mostrar" class="botao botao-destaque" type="button">Mostrar resposta correta</button>
+      <button id="botao-proxima" class="botao botao-neutro" type="button">Próxima pergunta</button>
+      <button id="botao-reiniciar" class="botao botao-reset" type="button">Reiniciar quiz</button>
+    </section>
+  </main>
+
+  <!-- Cliente Socket.io servido automaticamente pelo próprio servidor. -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Lógica do telão/apresentador. -->
+  <script src="presenter.js"></script>
+</body>
+</html>

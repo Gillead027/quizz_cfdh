@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Página para gerar e imprimir cartões QR Code dos jovens. -->
+<html lang="pt-BR">
+<head>
+  <!-- Permite acentos e caracteres em português. -->
+  <meta charset="UTF-8">
+
+  <!-- Garante responsividade no navegador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título exibido na aba do navegador. -->
+  <title>Cartões QR Code | Quiz</title>
+
+  <!-- Importa o CSS compartilhado. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-cards">
+  <!-- Faixa decorativa superior. -->
+  <div class="faixa-afro sem-impressao" aria-hidden="true"></div>
+
+  <!-- Cabeçalho e controles da página de impressão. -->
+  <header class="cabecalho-cards sem-impressao">
+    <div>
+      <p class="etiqueta">Cartões de votação</p>
+      <h1>QR Codes dos jovens</h1>
+      <p>Imprima 4 cartões por jovem: A, B, C e D.</p>
+    </div>
+
+    <!-- Controles para mudar a quantidade de jovens sem mexer no código. -->
+    <div class="controles-cards">
+      <label for="quantidade-jovens">Quantidade de jovens</label>
+      <input id="quantidade-jovens" type="number" min="1" max="200" value="20">
+      <button id="botao-gerar-cards" class="botao botao-secundario" type="button">Gerar cartões</button>
+      <button id="botao-imprimir" class="botao botao-principal" type="button">Imprimir</button>
+    </div>
+  </header>
+
+  <!-- Área onde o cards.js cria todos os cartões. -->
+  <main id="area-cartoes" class="area-cartoes"></main>
+
+  <!-- Biblioteca via CDN para gerar QR Codes no navegador. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Lógica de geração dos cartões. -->
+  <script src="cards.js"></script>
+</body>
+</html>
